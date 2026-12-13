@@ -43,6 +43,13 @@
       "when": 1790820000000,
       "tag": "0005_add_join_code",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1790830000000,
+      "tag": "0006_add_accounts",
+      "breakpoints": true
     }
   ]
 }

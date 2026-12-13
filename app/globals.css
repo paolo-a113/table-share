@@ -261,3 +261,18 @@
 }
 @media(max-width:600px) and (max-height:640px){.landing .intro h1{font-size:32px;margin:6px 0}.landing .intro{margin-bottom:16px}.landing-actions .divider{margin:14px 0 10px}.button.big{min-height:52px}.landing .mobile-break{display:none}}
 @media(max-width:600px){.share-modal>img{width:min(260px,30dvh);height:auto;margin:0 auto}.share-modal .join-code strong{font-size:30px}.share-modal{padding:22px 20px}}
+
+/* Accounts */
+.account-row{display:flex;align-items:center;gap:10px;margin-bottom:18px}.account-row img{border-radius:50%;flex-shrink:0}.account-name{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.account-name strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.account-name small{font-size:12px;color:var(--muted)}.account-row .text-button{padding:6px 0}
+.signin-link{margin-top:18px}
+.my-tables{margin-top:18px;min-height:0;display:flex;flex-direction:column}.my-tables h3{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.my-table{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 14px;margin-bottom:8px;background:#fff;border:1px solid var(--border);border-radius:14px;color:var(--ink);text-decoration:none}.my-table>span{display:flex;flex-direction:column;min-width:0}.my-table>span:last-child{align-items:flex-end}.my-table strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.my-table small{font-size:12px;color:var(--muted)}
+.badge{font-style:normal;font-size:11px;padding:1px 8px;border-radius:99px;background:#fff1cf;color:#795617;margin-top:2px}.badge.final{background:var(--lime);color:var(--ink)}
+.save-note{margin:6px 0 0}
+@media(max-width:600px){
+ .landing{display:flex;flex-direction:column;min-height:0;max-height:100%}.landing-actions{min-height:0}
+ .landing.signed-in .intro{margin-bottom:14px}.landing.signed-in .intro .eyebrow,.landing.signed-in .intro p{display:none}.landing.signed-in .intro h1{font-size:30px;margin:0}
+ .landing.signed-in .landing-actions .divider{margin:14px 0 10px}.landing.signed-in .landing-actions>.hint{display:none}
+ .my-tables{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain}.app:has(.landing.signed-in)>main{justify-content:flex-start;padding-top:12px}
+ .people-panel .save-note{font-size:12px}
+}
