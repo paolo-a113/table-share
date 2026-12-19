@@ -323,3 +323,23 @@
  .acting-select{max-width:104px;font-size:12px;padding-left:8px}
  .active-table .claim-intro p{font-size:11.5px}
 }
+
+/* Constant row height: the second line is always reserved, so selecting a dish never resizes its row.
+   Only a long dish name (which wraps in full) can make a row taller. */
+.dish{align-items:center}
+.dish-text{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.dish-name-line{display:block}
+.dish-name-line>span:first-child{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.3}
+.dish-sub,.dish-share{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.dish-price{align-self:stretch;display:flex;flex-direction:column;justify-content:center;max-width:46%}
+@media(max-width:600px){
+ .active-table .dish{min-height:56px;padding-top:6px;padding-bottom:6px}
+ .active-table .dish-name-line>span:first-child{display:block;-webkit-line-clamp:unset;line-clamp:unset;-webkit-box-orient:unset;overflow:visible;white-space:normal}
+ .active-table .dish-text>span:empty{display:block}
+ .active-table .dish-sub,.active-table .dish-share{font-size:11.5px;margin-top:1px;line-height:1.3}
+ .active-table .dish-text strong{line-height:1.3}
+}
+/* A fixed price column keeps the name column's width (and so its line wrapping) identical whether or not "Your share" is showing. */
+.dish-price{flex:0 0 150px;width:150px;max-width:none}
+@media(max-width:600px){.active-table .dish-price{flex:0 0 118px;width:118px;max-width:none}.active-table .dish-price,.active-table .dish-share{font-variant-numeric:tabular-nums}}
+@media(max-width:360px){.active-table .dish-price{flex-basis:112px;width:112px}}
