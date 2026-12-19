@@ -276,3 +276,50 @@
  .my-tables{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain}.app:has(.landing.signed-in)>main{justify-content:flex-start;padding-top:12px}
  .people-panel .save-note{font-size:12px}
 }
+
+/* Organizer choosing for others, saved details */
+.toolbar-group{display:block}
+.acting-select{width:auto;max-width:140px;margin:0;padding:6px 26px 6px 10px;font-size:13px;font-weight:600;border-radius:999px;min-height:34px}
+.acting-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:#fff1cf;color:#795617;font-size:13px;line-height:1.3;border-bottom:1px solid #f0dca4}
+.acting-banner button{background:none;border:1px solid #c9a24b;color:#795617;border-radius:999px;padding:5px 11px;font-weight:600;font-size:12px;white-space:nowrap}
+.remember{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px}.remember input{width:auto;margin:0}
+.profile-modal{text-align:left}.profile-modal label{display:block;margin-top:10px;font-size:13px}.profile-modal input{margin-top:3px}.profile-modal .button{margin-top:14px}
+@media(max-width:600px){.acting-banner{padding:6px 12px;font-size:12px}.people-panel .remember{margin-top:6px;font-size:12px}}
+
+/* Lock switch at the top of Manage table */
+.lock-switch{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;margin-bottom:14px;border:1px solid var(--border);border-radius:14px;background:#f7f9f6;cursor:pointer}
+.lock-switch:has(input:checked){background:#eef8dc;border-color:#c9de8f}
+.lock-text{display:flex;flex-direction:column;min-width:0}.lock-text strong{display:flex;align-items:center;gap:6px;font-size:15px}.lock-text small{font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+.lock-switch input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.switch-track{position:relative;flex-shrink:0;width:50px;height:30px;border-radius:999px;background:#c7d2cb;transition:background .15s}
+.switch-track i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .15s}
+.lock-switch input:checked~.switch-track{background:var(--green)}.lock-switch input:checked~.switch-track i{transform:translateX(20px)}
+.lock-switch input:focus-visible~.switch-track{outline:3px solid #8cae24;outline-offset:2px}.lock-switch input:disabled~.switch-track{opacity:.5}
+
+/* Whole Table: let long dish names wrap */
+.matrix .dish-name-line{display:block}
+.matrix .dish-name-line>span:first-child{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:normal;line-height:1.3}
+.matrix .dish-name-line .unassigned-badge{display:inline-block;margin-top:3px;max-width:none;font-size:10px;padding:0 5px}
+
+@media(max-width:600px){
+ /* Fill the visible screen exactly: pinned to the edges so Safari's toolbars can never push the pay card below the fold. */
+ html:has(.active-table),body:has(.active-table){overflow:hidden;overscroll-behavior:none}
+ .active-table{position:fixed;top:0;left:0;right:0;bottom:0;height:auto;min-height:0;overflow:hidden}
+ .active-table>main{overflow:hidden}
+ .active-table .claim-intro{display:block;padding:6px 14px;border-bottom:1px solid #edf1eb}
+ .active-table .claim-intro p{display:block;margin:0;font-size:12px;line-height:1.3;color:var(--muted)}
+ .active-table .dishes-panel{grid-template-rows:auto auto minmax(0,1fr) auto}
+ .active-table .dishes-panel>.toolbar-group{grid-row:1}.active-table .dishes-panel>.claim-intro{grid-row:2}
+ .active-table .dishes-panel>.dish-list,.active-table .dishes-panel>.matrix-wrap{grid-row:3}.active-table .dishes-panel>.unclaimed{grid-row:4}
+ .active-table .dish-list{overflow-y:auto;overscroll-behavior:contain}
+ .matrix .dish-name-line>span:first-child{white-space:normal;overflow:visible;text-overflow:clip}
+}
+@media(max-width:600px){
+ .active-table .dish-name-line{display:block}
+ .active-table .dish-name-line>span:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;text-overflow:clip;overflow-wrap:anywhere;line-height:1.25}
+}
+@media(max-width:360px){
+ .active-table .tabs button{white-space:nowrap;padding:4px 8px;font-size:11.5px}
+ .acting-select{max-width:104px;font-size:12px;padding-left:8px}
+ .active-table .claim-intro p{font-size:11.5px}
+}

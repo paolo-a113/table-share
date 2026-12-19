@@ -1,6 +1,6 @@
 export type Item={id:string;name:string;cents:number};
 export type Person={id:string;name:string;joined?:number};
-export type Table={isFinal:number;id:string;title:string;currency:string;venmo:string;zelle:string;fxRate:number;fxDate:string;joinCode:string;isOwner?:boolean;ownerSeat?:string;tax:number;tip:number;items:Item[];people:Person[];claims:{item_id:string;person_id:string}[]};
+export type Table={isFinal:number;id:string;title:string;currency:string;venmo:string;zelle:string;fxRate:number;fxDate:string;joinCode:string;isOwner?:boolean;ownerSeat?:string;tax:number;tip:number;items:Item[];people:Person[];claims:{item_id:string;person_id:string;added_by?:string}[]};
 // Allocate every cent deterministically, including when a shared dish does not divide evenly.
 export function allocation(t:Table){
  const itemShares:Record<string,Record<string,number>>={};

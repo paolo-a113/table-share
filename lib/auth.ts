@@ -9,7 +9,7 @@ export const tokenUrl=()=>env.GOOGLE_TOKEN_URL||'https://oauth2.googleapis.com/t
 // A hostname may arrive as "example.dev." (trailing dot); Google compares redirect URIs as exact text, so always use the dot-free form.
 export const canonicalUrl=(req:Request)=>{const u=new URL(req.url);u.hostname=u.hostname.replace(/\.+$/,'');return u};
 
-export type User={id:string;name:string;email:string;picture:string};
+export type User={id:string;name:string;email:string;picture:string;displayName:string;venmo:string;zelle:string};
 
 const db=()=>{if(!env.DB)throw Error('Database unavailable');return env.DB};
 const b64url=(bytes:Uint8Array)=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -29,7 +29,7 @@ export function setCookie(req:Request,name:string,value:string,maxAgeSeconds:num
 
 export async function getUser(req:Request):Promise<User|null>{
  const token=cookie(req,'session');if(!token)return null;
- const row=await db().prepare('SELECT u.id,u.name,u.email,u.picture FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.id=? AND s.expires>?').bind(await sha256Hex(token),Date.now()).first<User>();
+ const row=await db().prepare('SELECT u.id,u.name,u.email,u.picture,u.display_name AS displayName,u.venmo,u.zelle FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.id=? AND s.expires>?').bind(await sha256Hex(token),Date.now()).first<User>();
  return row||null;
 }
 
