@@ -343,3 +343,12 @@
 .dish-price{flex:0 0 150px;width:150px;max-width:none}
 @media(max-width:600px){.active-table .dish-price{flex:0 0 118px;width:118px;max-width:none}.active-table .dish-price,.active-table .dish-share{font-variant-numeric:tabular-nums}}
 @media(max-width:360px){.active-table .dish-price{flex-basis:112px;width:112px}}
+
+/* Your Google photo replaces the initial on your own seats. */
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}.me-chip{margin-left:8px;width:30px;height:30px;border-radius:50%;overflow:hidden;flex-shrink:0;display:grid;place-items:center;border:1px solid var(--border);background:#fff}
+.me-chip img{width:100%;height:100%;object-fit:cover;display:block}
+.me-chip .avatar{width:100%;height:100%}
+@media(max-width:600px){.me-chip{width:28px;height:28px;margin-left:6px}}
+/* The initial stays underneath the photo, so a blocked or expired Google image just reveals it. */
+.avatar,.me-chip{position:relative;overflow:hidden}
+.avatar img,.me-chip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}

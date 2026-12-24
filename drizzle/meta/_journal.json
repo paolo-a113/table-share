@@ -57,6 +57,13 @@
       "when": 1790840000000,
       "tag": "0007_profile_and_added_by",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1790850000000,
+      "tag": "0008_people_user_id",
+      "breakpoints": true
     }
   ]
 }
