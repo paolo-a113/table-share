@@ -10,6 +10,7 @@ const payload=z.discriminatedUnion('action',[
  z.object({action:z.literal('manage'),isFinal:z.boolean().default(false),id:token,hostToken:token.optional(),title:z.string().trim().min(1).max(100),venmo:z.string().max(2048).refine(v=>{try{venmoLink(v);return true}catch{return false}}),zelle,currency:z.enum(['USD','EUR','GBP','CHF']).optional(),tax:z.number().int().min(0).max(10000000),tip:z.number().int().min(0).max(10000000),items:z.array(z.object({id:token.optional(),name:z.string().trim().min(1).max(100),cents:z.number().int().positive().max(10000000)})).min(1).max(200),people:z.array(z.object({id:token.optional(),name:z.string().trim().min(1).max(30)})).min(1).max(40)}),
  z.object({action:z.literal('lookup'),code:z.string().max(20)}),
  z.object({action:z.literal('reopen'),id:token,hostToken:token.optional()}),
+ z.object({action:z.literal('finalize'),id:token,hostToken:token.optional()}),
  z.object({action:z.literal('adopt'),keys:z.array(z.object({id:token,hostToken:token})).max(100)}),
  z.object({action:z.literal('select'),id:token,personId:token}),
  z.object({action:z.literal('join'),id:token,name:z.string().trim().min(1).max(30)}),
@@ -56,7 +57,15 @@ export async function POST(req:Request){try{const parsed=payload.safeParse(await
  }
  const table=await state(str(p.id),me?.id);if(!table)return Response.json({error:'Table not found.'},{status:404});
  if(p.action==='reopen'){const host=await db().prepare('SELECT id FROM tables WHERE id=? AND (host_token=? OR (owner_id!=\'\' AND owner_id=?))').bind(p.id,p.hostToken||'-',me?.id||'-').first();if(!host)return Response.json({error:'Only the organizer can reopen this table.'},{status:403});await db().prepare('UPDATE tables SET is_final=0 WHERE id=?').bind(p.id).run();return Response.json(await state(p.id,me?.id))}
- if(table.isFinal&&p.action!=='select')return Response.json({error:'This table is final. Edits and selections are locked.'},{status:409});
+ if(table.isFinal&&p.action!=='select')return Response.json({error:'This table is locked. To make changes, ask the organizer to unlock it.'},{status:409});
+ if(p.action==='finalize'){
+  // Locks the table without resending the bill, so a guest's last-second pick or an organizer edit is never overwritten.
+  const host=await db().prepare("SELECT id FROM tables WHERE id=? AND (host_token=? OR (owner_id!='' AND owner_id=?))").bind(p.id,p.hostToken||'-',me?.id||'-').first();
+  if(!host)return Response.json({error:'Only the organizer can finalize this table.'},{status:403});
+  const fx=await usdRate(table.currency);
+  await db().batch([db().prepare('UPDATE tables SET fx_rate=?,fx_date=? WHERE id=? AND is_final=0').bind(fx.rate,fx.date,p.id),db().prepare('UPDATE tables SET is_final=1 WHERE id=?').bind(p.id)]);
+  return Response.json(await state(p.id,me?.id))
+ }
  if(p.action==='manage'){
  const host=await db().prepare('SELECT id FROM tables WHERE id=? AND (host_token=? OR (owner_id!=\'\' AND owner_id=?))').bind(p.id,p.hostToken||'-',me?.id||'-').first();if(!host)return Response.json({error:'Only the organizer can manage this table.'},{status:403});
  const existing=table as {items:{id:string}[];people:{id:string}[]};
@@ -88,4 +97,4 @@ export async function POST(req:Request){try{const parsed=payload.safeParse(await
   return Response.json(await state(p.id,me?.id))
  }
  return Response.json({error:'Unknown action.'},{status:400});
- }catch(e){console.error(e);if(String(e).includes('TABLE_FINAL')||String((e as Error).cause).includes('TABLE_FINAL'))return Response.json({error:'This table is final. Edits and selections are locked.'},{status:409});return Response.json({error:'Could not save your changes. Please retry.'},{status:503})}}
+ }catch(e){console.error(e);if(String(e).includes('TABLE_FINAL')||String((e as Error).cause).includes('TABLE_FINAL'))return Response.json({error:'This table is locked. To make changes, ask the organizer to unlock it.'},{status:409});return Response.json({error:'Could not save your changes. Please retry.'},{status:503})}}

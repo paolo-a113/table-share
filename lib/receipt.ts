@@ -48,7 +48,9 @@ export function parseReceipt(text: string) {
   let name=label.replace(/\s+(?:CHF|EUR|USD|GBP)\s*:?$/i,'').replace(/\s+(?:[@àáa]\s*)?[$€£]?\d+[.,]\d{2}\s*$/i,'').trim();
   const quantity=name.match(/^(\d{1,2})\s*(?:x\s*|\s+)(.+)$/i);
   if(quantity){name=`${quantity[2]} × ${quantity[1]}`;}
-  if(cents>0&&/[a-zÀ-ž]/i.test(name))items.push({name,cents});
+  // OCR noise such as "|", "ee" or "— —" is not a dish: require real words, not stray marks.
+  const letters=(name.match(/[a-zÀ-ž]/gi)||[]).length,visible=name.replace(/\s/g,'').length;
+  if(cents>0&&letters>=3&&letters*2>=visible)items.push({name,cents});
  }
  // A subtotal or total that slipped through as a dish would inflate the bill; drop such lines only when doing so makes the receipt add up exactly.
  if(total&&items.reduce((n,i)=>n+i.cents,0)+tax+tip!==total){

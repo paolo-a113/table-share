@@ -352,3 +352,33 @@
 /* The initial stays underneath the photo, so a blocked or expired Google image just reveals it. */
 .avatar,.me-chip{position:relative;overflow:hidden}
 .avatar img,.me-chip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* Finalize (organizer, open table) sits where Pay appears once the table is locked. */
+.share-status.unassigned{color:#f3c86b}
+.finalize-sheet{text-align:left}.finalize-sheet h2{margin:4px 0 6px}.finalize-sheet>p{margin:0 0 10px}
+.finalize-list{max-height:34dvh;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:6px 0 12px}
+.finalize-list .person{display:flex;align-items:center;gap:10px;padding:8px 0}.finalize-list .person>span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.finalize-list .person strong{font-variant-numeric:tabular-nums}
+.finalize-list .avatar{width:30px;height:30px;font-size:12px}
+.finalize-sheet .warning{font-size:13px;margin:0 0 4px}.finalize-sheet .button.full{margin-top:10px}
+
+/* Without the subtitle the brand no longer needs room underneath. */
+.brand-block{padding-bottom:0}
+@media(max-width:600px){
+ .app:has(.landing) footer{display:block;flex:none;padding:8px 0 max(8px,env(safe-area-inset-bottom));font-size:11px}
+ .app:has(.landing)>main{padding-bottom:0}
+}
+
+/* Locked table: rows and cells stay tappable so the "table is locked" hint can appear, but they read as inactive. */
+.dish.locked,.matrix-cell.locked{cursor:not-allowed}
+.dish.locked .check-box{opacity:.55}
+.matrix-cell.locked{opacity:.6}
+.locked-hint{text-align:center;margin:10px 0 0}
+
+/* Review step: one clear instruction and flagged incomplete rows. */
+.review-instruction{margin:0 0 8px;padding:8px 10px;border-radius:10px;background:#eef6e1;color:var(--ink);font-size:13px;line-height:1.35}
+.draft-row.incomplete input{border-color:#e0a43a;background:#fffaf0}
+.mismatch-note{margin:8px 0 0;color:#795617}
+@media(max-width:600px){.review-instruction{font-size:12px;padding:6px 9px;margin-bottom:4px;flex:none}}
+
+/* Simplified invite sheet. */
+.share-modal h2#share-heading{margin:4px 0 14px}

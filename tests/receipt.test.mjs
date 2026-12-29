@@ -37,4 +37,9 @@ assert.equal(parseReceipt('Burger 10.00\nFries 5.00\nTotal 15.00 €').currency,
 assert.equal(parseReceipt('Burger € 10,00\nFries € 5,00\nTotal € 15,00').currency,'EUR');
 assert.equal(parseReceipt('Burger 10.00\nFries 5.00\nTotal GBP 15.00').currency,'GBP');
 assert.equal(parseReceipt('Burger 10.00\nFries 5.00').currency,undefined);
+// OCR noise must not become dishes.
+const noisy=parseReceipt(['Burger 10.00','| 1.00','ee 2.00','— — 3.00','. 4.00','Fries 5.00','x1 6.00','Pho 9.00','Total 24.00'].join('\n'));
+assert.deepEqual(noisy.items.map(i=>i.name),['Burger','Fries','Pho'],'junk lines are ignored, short real names are kept');
+const many=parseReceipt(Array.from({length:200},()=>'|| 0.00').concat(['Salad 8.00','Total 8.00']).join('\n'));
+assert.deepEqual(many.items.map(i=>i.name),['Salad'],'200 junk lines produce no dishes');
 console.log('Receipt regression checks passed');
