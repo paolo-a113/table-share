@@ -39,7 +39,9 @@ export default async function ({ ok, getTable, phone, openAsOrganizer, createTab
   await page.locator('.pay-button').click(); await page.waitForSelector('.pay-sheet');
   const sheet = await page.locator('.pay-sheet').innerText();
   ok(/Pay with Venmo/.test(sheet) && !/website/i.test(sheet), 'the Pay sheet has the Venmo button and no website link');
-  ok(/ZELLE/.test(sheet) && sheet.includes('(415) 555-0123'), 'the Pay sheet shows the Zelle details');
+  ok(/Zelle · \(415\) 555-0123/.test(sheet) && /Copy details/.test(sheet), 'the Pay sheet shows the Zelle number on one line');
+  await page.locator('.zelle-toggle').click();
+  ok(await page.locator('.zelle-row').count() === 3, 'Copy details opens the recipient, amount and memo copy buttons');
   const href = await page.locator('.pay-sheet a.button').getAttribute('href');
   ok(href.startsWith('venmo://paycharge') && href.includes('note=Test%20table') && /amount=\d+\.\d\d/.test(href), 'Venmo opens the app with the amount and table name filled in');
 
