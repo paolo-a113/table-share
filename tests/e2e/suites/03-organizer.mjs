@@ -32,9 +32,11 @@ export default async function ({ ok, getTable, phone, openAsOrganizer, createTab
   await page.locator('.manage-button').click(); await page.waitForSelector('.manage-modal');
   ok((await page.evaluate(() => document.querySelector('.manage-body').firstElementChild.className)).includes('lock-switch'), 'the lock switch is first in Manage table');
   ok((await page.locator('.manage-footer .primary').innerText()) === 'Save changes', 'the save button reads Save changes while open');
-  await page.locator('.lock-switch').click(); await page.waitForTimeout(300);
-  ok((await page.locator('.manage-footer .primary').innerText()) === 'Save & lock' && (await page.locator('.lock-text strong').innerText()).includes('Locked'), 'switching on reads Locked / Save & lock');
-  await page.locator('.manage-footer .primary').click(); await page.waitForSelector('.pay-button:not(.finalize-button)');
+  await page.locator('.lock-switch').click();
+  await page.locator('.manage-footer .primary', { hasText: 'Done' }).waitFor();
+  ok((await getTable(c.id)).isFinal === 1 && (await page.locator('.lock-text strong').innerText()).includes('Locked'), 'switching on locks the table immediately');
+  await page.locator('.manage-footer .primary').click();
+  await page.waitForSelector('.pay-button:not(.finalize-button)');
 
   await page.locator('.pay-button').click(); await page.waitForSelector('.pay-sheet');
   const sheet = await page.locator('.pay-sheet').innerText();
